@@ -2,8 +2,10 @@ extends: default
 
 rules:
   line-length:
-    max: 120
+    max: 150
     level: warning
+
+  document-start: disable
 
   truthy:
     # dbt uses true/false in configs
