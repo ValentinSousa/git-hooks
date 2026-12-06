@@ -30,4 +30,4 @@ renamed as (
 
 )
 
-select * from renamed
+SELECT * from renamed
