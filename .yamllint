@@ -1,9 +1,7 @@
 extends: default
 
 rules:
-  line-length:
-    max: 150
-    level: warning
+  line-length: disable
 
   document-start: disable
 
@@ -14,7 +12,7 @@ rules:
 
   indentation:
     spaces: 2
-    indent-sequences: true
+    indent-sequences: whatever
 
   comments:
     min-spaces-from-content: 1

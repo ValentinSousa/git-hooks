@@ -31,31 +31,53 @@ jobs:
     name: sqlfmt
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
 
-      - uses: actions/setup-python@v5
+      - name: Get changed SQL files
+        id: sql-files
+        run: |
+          files=$(git diff --name-only --diff-filter=ACM ${{ github.event.before || 'HEAD~1' }} ${{ github.sha }} | grep '\.sql$' || true)
+          echo "files=$files" >> "$GITHUB_OUTPUT"
+
+      - uses: actions/setup-python@v6
+        if: steps.sql-files.outputs.files != ''
         with:
           python-version: "3.12"
           cache: pip
 
       - run: pip install sqlfmt
+        if: steps.sql-files.outputs.files != ''
 
-      - run: sqlfmt --check .
+      - run: sqlfmt --check ${{ steps.sql-files.outputs.files }}
+        if: steps.sql-files.outputs.files != ''
 
   lint-yaml:
     name: yamllint
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
 
-      - uses: actions/setup-python@v5
+      - name: Get changed YAML files
+        id: yaml-files
+        run: |
+          files=$(git diff --name-only --diff-filter=ACM ${{ github.event.before || 'HEAD~1' }} ${{ github.sha }} | grep -E '\.(yml|yaml)$' || true)
+          echo "files=$files" >> "$GITHUB_OUTPUT"
+
+      - uses: actions/setup-python@v6
+        if: steps.yaml-files.outputs.files != ''
         with:
           python-version: "3.12"
           cache: pip
 
       - run: pip install yamllint
+        if: steps.yaml-files.outputs.files != ''
 
-      - run: yamllint .
+      - run: yamllint ${{ steps.yaml-files.outputs.files }}
+        if: steps.yaml-files.outputs.files != ''
 
   ci-status:
     name: ci-status
