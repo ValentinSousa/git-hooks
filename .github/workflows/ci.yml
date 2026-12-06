@@ -35,23 +35,21 @@ jobs:
         with:
           fetch-depth: 0
 
-      - name: Get changed SQL files
-        id: sql-files
-        run: |
-          files=$(git diff --name-only --diff-filter=ACM ${{ github.event.before || 'HEAD~1' }} ${{ github.sha }} | grep '\.sql$' || true)
-          echo "files=$files" >> "$GITHUB_OUTPUT"
-
       - uses: actions/setup-python@v6
-        if: steps.sql-files.outputs.files != ''
         with:
           python-version: "3.12"
           cache: pip
 
       - run: pip install sqlfmt
-        if: steps.sql-files.outputs.files != ''
 
-      - run: sqlfmt --check ${{ steps.sql-files.outputs.files }}
-        if: steps.sql-files.outputs.files != ''
+      - name: sqlfmt changed files
+        run: |
+          files=$(git diff --name-only --diff-filter=ACM ${{ github.event.before || 'HEAD~1' }} ${{ github.sha }} | grep '\.sql$' || true)
+          if [ -n "$files" ]; then
+            sqlfmt --check $files
+          else
+            echo "No changed SQL files"
+          fi
 
   lint-yaml:
     name: yamllint
@@ -61,23 +59,21 @@ jobs:
         with:
           fetch-depth: 0
 
-      - name: Get changed YAML files
-        id: yaml-files
-        run: |
-          files=$(git diff --name-only --diff-filter=ACM ${{ github.event.before || 'HEAD~1' }} ${{ github.sha }} | grep -E '\.(yml|yaml)$' || true)
-          echo "files=$files" >> "$GITHUB_OUTPUT"
-
       - uses: actions/setup-python@v6
-        if: steps.yaml-files.outputs.files != ''
         with:
           python-version: "3.12"
           cache: pip
 
       - run: pip install yamllint
-        if: steps.yaml-files.outputs.files != ''
 
-      - run: yamllint ${{ steps.yaml-files.outputs.files }}
-        if: steps.yaml-files.outputs.files != ''
+      - name: yamllint changed files
+        run: |
+          files=$(git diff --name-only --diff-filter=ACM ${{ github.event.before || 'HEAD~1' }} ${{ github.sha }} | grep -E '\.(yml|yaml)$' || true)
+          if [ -n "$files" ]; then
+            yamllint $files
+          else
+            echo "No changed YAML files"
+          fi
 
   ci-status:
     name: ci-status
