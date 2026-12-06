@@ -8,9 +8,9 @@ on:
       - "macros/**"
       - "seeds/**"
       - "analyses/**"
-      - "**.yml"
-      - "**.yaml"
-      - "**.sql"
+      - "**/*.yml"
+      - "**/*.yaml"
+      - "**/*.sql"
   pull_request:
     branches: [main]
     paths:
@@ -18,9 +18,9 @@ on:
       - "macros/**"
       - "seeds/**"
       - "analyses/**"
-      - "**.yml"
-      - "**.yaml"
-      - "**.sql"
+      - "**/*.yml"
+      - "**/*.yaml"
+      - "**/*.sql"
 
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
@@ -36,6 +36,7 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
+          cache: pip
 
       - run: pip install sqlfmt
 
@@ -50,6 +51,7 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
+          cache: pip
 
       - run: pip install yamllint
 
