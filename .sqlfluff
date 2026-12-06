@@ -2,8 +2,9 @@
 templater = dbt-cloud
 dialect = snowflake
 runaway_limit = 10
-max_line_length = 80
+max_line_length = 88
 indent_unit = space
+formatter = sqlfmt
 
 [sqlfluff:templater:dbt]
 profiles_dir = .
