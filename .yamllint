@@ -12,7 +12,10 @@ rules:
 
   indentation:
     spaces: 2
-    indent-sequences: whatever
+    indent-sequences: consistent
+    ignore: |
+      **/unit_tests/**
+      **/*unit_test*.yml
 
   comments:
     min-spaces-from-content: 1
