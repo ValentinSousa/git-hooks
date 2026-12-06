@@ -28,7 +28,7 @@ concurrency:
 
 jobs:
   lint-sql:
-    name: sqlfmt
+    name: "SQL format check (sqlfmt)"
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v5
@@ -52,7 +52,7 @@ jobs:
           fi
 
   lint-yaml:
-    name: yamllint
+    name: "YAML lint check (yamllint)"
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v5
@@ -76,7 +76,7 @@ jobs:
           fi
 
   ci-status:
-    name: ci-status
+    name: "CI status (all checks)"
     runs-on: ubuntu-latest
     needs: [lint-sql, lint-yaml]
     if: always()
