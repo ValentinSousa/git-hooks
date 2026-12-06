@@ -6,6 +6,7 @@ customers as (
 
 ),
 
+
 orders as (
 
     select * from {{ ref('orders') }}
